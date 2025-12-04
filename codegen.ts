@@ -2,7 +2,7 @@ import type { CodegenConfig } from "@graphql-codegen/cli";
 
 const config: CodegenConfig = {
 	schema: "server/src/generated/schema.generated.graphqls",
-	documents: ["app/**/*.tsx"],
+	documents: ["app/documents/**/*.ts"],
 	generates: {
 		"./app/gql/": {
 			preset: "client",

@@ -144,6 +144,29 @@ export const typeDefs = {
 					},
 					directives: [],
 				},
+				{
+					kind: "FieldDefinition",
+					name: { kind: "Name", value: "reset" },
+					arguments: [
+						{
+							kind: "InputValueDefinition",
+							name: { kind: "Name", value: "transactionId" },
+							type: {
+								kind: "NamedType",
+								name: { kind: "Name", value: "String" },
+							},
+							directives: [],
+						},
+					],
+					type: {
+						kind: "NonNullType",
+						type: {
+							kind: "NamedType",
+							name: { kind: "Name", value: "Boolean" },
+						},
+					},
+					directives: [],
+				},
 			],
 			directives: [],
 			interfaces: [],
@@ -387,6 +410,11 @@ export const typeDefs = {
 				{
 					kind: "EnumValueDefinition",
 					name: { kind: "Name", value: "QUOTE" },
+					directives: [],
+				},
+				{
+					kind: "EnumValueDefinition",
+					name: { kind: "Name", value: "BIND" },
 					directives: [],
 				},
 				{

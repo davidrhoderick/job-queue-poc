@@ -1,25 +1,48 @@
 import { Job, Worker } from "bullmq";
 import { redis } from "./submissions-queue";
-import { PolicyPeriod } from "../generated/types.generated";
+import {
+	CoverageLocation,
+	PolicyPeriod,
+	PrimaryInsured,
+	QuestionAnswer,
+} from "../generated/types.generated";
 
 const delay = async (ms: number) =>
 	new Promise((resolve) => setTimeout(resolve, ms));
 
-const fakePolicyPeriod =(input: Partial<PolicyPeriod>): PolicyPeriod =>{
+let primaryInsured: PrimaryInsured = {} as PrimaryInsured;
+let questionAnswers: QuestionAnswer[] = [];
+let coverageLocations: CoverageLocation[] = [];
+
+export const resetFakePolicyPeriod = () => {
+	primaryInsured = {} as PrimaryInsured;
+	questionAnswers = [];
+	coverageLocations = [];
+};
+
+const fakePolicyPeriod = (input: Partial<PolicyPeriod>): PolicyPeriod => {
+	if (input.primaryInsured && Object.keys(input.primaryInsured).length > 0)
+		primaryInsured = input.primaryInsured;
+
+	if (input.questionAnswers && Object.keys(input.questionAnswers).length > 0)
+		questionAnswers = input.questionAnswers as QuestionAnswer[];
+
+	if (
+		input.coverageLocations &&
+		Object.keys(input.coverageLocations).length > 0
+	)
+		coverageLocations = input.coverageLocations as CoverageLocation[];
+
 	return {
 		transactionId:
 			input.transactionId ?? `tx-${Math.random().toString(36).slice(2)}`,
 		agencyId: input.agencyId ?? `agency-${Math.floor(Math.random() * 1000)}`,
-		primaryInsured: input.primaryInsured ?? {
-			firstName: "John",
-			lastName: "Doe",
-			fein: "12-3456789",
-		},
-		questionAnswers: input.questionAnswers ?? [],
-		coverageLocations: input.coverageLocations ?? [],
+		primaryInsured,
+		questionAnswers,
+		coverageLocations,
 		premium: input.premium ?? null,
 	};
-}
+};
 
 const withTransactionLock = async <T>(
 	txId: string,
@@ -34,7 +57,7 @@ const withTransactionLock = async <T>(
 	} finally {
 		await redis.del(key).catch(() => {});
 	}
-}
+};
 
 const calculatePremium = (pp: PolicyPeriod): number => {
 	return (
@@ -42,7 +65,7 @@ const calculatePremium = (pp: PolicyPeriod): number => {
 		(pp.questionAnswers?.length ?? 0) * 25 +
 		(pp.coverageLocations?.length ?? 0) * 50
 	);
-}
+};
 
 export const submissionsWorker = new Worker(
 	"{submissions}",

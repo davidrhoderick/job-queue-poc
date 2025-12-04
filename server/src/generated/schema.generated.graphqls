@@ -25,6 +25,7 @@ input CreateQualificationInput {
 type Mutation {
 	createQualification(input: CreateQualificationInput!): SubmissionStatus!
 	quote(input: QuoteInput!): SubmissionStatus!
+	reset(transactionId: String): Boolean!
 	updateAnswers(input: UpdateAnswersInput!): SubmissionStatus!
 	updateLocations(input: UpdateLocationsInput!): SubmissionStatus!
 }
@@ -80,6 +81,7 @@ enum SubmissionStatusEnum {
 }
 
 enum SubmissionType {
+	BIND
 	CREATE_QUALIFICATION
 	QUOTE
 	UNKNOWN

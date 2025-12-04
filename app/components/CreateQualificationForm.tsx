@@ -2,16 +2,7 @@ import { useMutation } from "@apollo/client/react";
 import type { Dispatch, SetStateAction } from "react";
 import { useForm } from "react-hook-form";
 import type { CreateQualificationInput } from "server/src/generated/types.generated";
-import { graphql } from "~/gql";
-
-const CREATE_QUALIFICATION = graphql(`
-  mutation CreateQualification($input: CreateQualificationInput!) {
-    createQualification(input: $input) {
-      id
-      status
-    }
-  }
-`);
+import { CREATE_QUALIFICATION } from "~/documents/CreateQualification.mutation";
 
 export default function CreateQualificationForm({
 	setId,
@@ -36,7 +27,9 @@ export default function CreateQualificationForm({
 				)}
 			>
 				<div className="flex flex-col">
-					<label htmlFor="firstName" className="text-sm font-medium">First Name</label>
+					<label htmlFor="firstName" className="text-sm font-medium">
+						First Name
+					</label>
 					<input
 						type="text"
 						id="firstName"
@@ -46,7 +39,9 @@ export default function CreateQualificationForm({
 				</div>
 
 				<div className="flex flex-col">
-					<label htmlFor="lastName" className="text-sm font-medium">Last Name</label>
+					<label htmlFor="lastName" className="text-sm font-medium">
+						Last Name
+					</label>
 					<input
 						type="text"
 						id="lastName"
@@ -56,7 +51,9 @@ export default function CreateQualificationForm({
 				</div>
 
 				<div className="flex flex-col">
-					<label htmlFor="fein" className="text-sm font-medium">FEIN</label>
+					<label htmlFor="fein" className="text-sm font-medium">
+						FEIN
+					</label>
 					<input
 						type="text"
 						id="fein"
@@ -66,7 +63,9 @@ export default function CreateQualificationForm({
 				</div>
 
 				<div className="flex flex-col">
-					<label htmlFor="agencyId" className="text-sm font-medium">Agency ID</label>
+					<label htmlFor="agencyId" className="text-sm font-medium">
+						Agency ID
+					</label>
 					<select
 						id="agencyId"
 						className="mt-1 rounded border border-gray-300 px-3 py-2 bg-white"

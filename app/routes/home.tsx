@@ -1,45 +1,11 @@
-import { useQuery } from "@apollo/client/react";
-import { useEffect, useState } from "react";
+import { useMutation, useQuery } from "@apollo/client/react";
+import { useCallback, useEffect, useState } from "react";
 import CreateQualificationForm from "~/components/CreateQualificationForm";
 import FinalReview from "~/components/FinalReview";
 import UpdateAnswersForm from "~/components/UpdateAnswersForm";
 import UpdateLocationsForm from "~/components/UpdateLocations";
-import { graphql } from "~/gql";
-
-const SUBMISSION_STATUS = graphql(`
-  query SubmissionStatus($id: String!) {
-    submissionStatus(id: $id) {
-      id
-      status
-			type
-			data {
-				transactionId
-				primaryInsured {
-					firstName
-					lastName
-					fein
-				}
-				questionAnswers {
-					questionId
-					answer
-				}
-				coverageLocations {
-					state
-					streetAddress1
-					streetAddress2
-					city
-					zipCode
-				}
-				agencyId
-				premium
-			}
-			errors {
-				message
-				path
-			}
-    }
-  }
-`);
+import { RESET } from "~/documents/Reset.mutation";
+import { SUBMISSION_STATUS } from "~/documents/SubmissionStatus.query";
 
 const setNextStep = (type: string) =>
 	type
@@ -47,6 +13,7 @@ const setNextStep = (type: string) =>
 				CREATE_QUALIFICATION: "UPDATE_ANSWERS",
 				UPDATE_ANSWERS: "UPDATE_LOCATIONS",
 				UPDATE_LOCATIONS: "QUOTE",
+				QUOTE: "BIND",
 			}[type] ?? "UNKNOWN")
 		: "UNKNOWN";
 
@@ -83,6 +50,14 @@ export default function Home() {
 		}
 	}, [queryData, startPolling, stopPolling]);
 
+	const [reset] = useMutation(RESET);
+
+	const resetSubmission = useCallback(async () => {
+		setId(undefined);
+		await reset();
+		setStep("CREATE_QUALIFICATION");
+	}, [reset]);
+
 	return (
 		<div>
 			{step === "CREATE_QUALIFICATION" && (
@@ -105,6 +80,17 @@ export default function Home() {
 					setId={setId}
 					transactionId={queryData?.submissionStatus?.data?.transactionId!}
 				/>
+			)}
+			{step === "BIND" && (
+				<div className="max-w-3xl ml-4 p-4">
+					<button
+						type="button"
+						className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+						onClick={() => resetSubmission()}
+					>
+						Reset
+					</button>
+				</div>
 			)}
 
 			<div className="p-4">

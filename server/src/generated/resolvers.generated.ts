@@ -3,6 +3,7 @@ import type { Resolvers } from "./types.generated";
 import { submissionStatus as Query_submissionStatus } from "./../schema/submissionQueue/resolvers/Query/submissionStatus";
 import { createQualification as Mutation_createQualification } from "./../schema/submissionQueue/resolvers/Mutation/createQualification";
 import { quote as Mutation_quote } from "./../schema/submissionQueue/resolvers/Mutation/quote";
+import { reset as Mutation_reset } from "./../schema/submissionQueue/resolvers/Mutation/reset";
 import { updateAnswers as Mutation_updateAnswers } from "./../schema/submissionQueue/resolvers/Mutation/updateAnswers";
 import { updateLocations as Mutation_updateLocations } from "./../schema/submissionQueue/resolvers/Mutation/updateLocations";
 import { CoverageLocation } from "./../schema/submissionQueue/resolvers/CoverageLocation";
@@ -16,6 +17,7 @@ export const resolvers: Resolvers = {
 	Mutation: {
 		createQualification: Mutation_createQualification,
 		quote: Mutation_quote,
+		reset: Mutation_reset,
 		updateAnswers: Mutation_updateAnswers,
 		updateLocations: Mutation_updateLocations,
 	},

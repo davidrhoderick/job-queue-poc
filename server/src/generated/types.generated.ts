@@ -64,6 +64,7 @@ export type Mutation = {
 	__typename?: "Mutation";
 	createQualification: SubmissionStatus;
 	quote: SubmissionStatus;
+	reset: Scalars["Boolean"]["output"];
 	updateAnswers: SubmissionStatus;
 	updateLocations: SubmissionStatus;
 };
@@ -74,6 +75,10 @@ export type MutationcreateQualificationArgs = {
 
 export type MutationquoteArgs = {
 	input: QuoteInput;
+};
+
+export type MutationresetArgs = {
+	transactionId?: InputMaybe<Scalars["String"]["input"]>;
 };
 
 export type MutationupdateAnswersArgs = {
@@ -143,6 +148,7 @@ export type SubmissionStatusEnum =
 	| "UNKNOWN";
 
 export type SubmissionType =
+	| "BIND"
 	| "CREATE_QUALIFICATION"
 	| "QUOTE"
 	| "UNKNOWN"
@@ -289,6 +295,7 @@ export type ResolversTypes = {
 	CoverageLocationInput: CoverageLocationInput;
 	CreateQualificationInput: CreateQualificationInput;
 	Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
+	Boolean: ResolverTypeWrapper<Scalars["Boolean"]["output"]>;
 	PolicyPeriod: ResolverTypeWrapper<PolicyPeriod>;
 	Float: ResolverTypeWrapper<Scalars["Float"]["output"]>;
 	PrimaryInsured: ResolverTypeWrapper<PrimaryInsured>;
@@ -310,12 +317,12 @@ export type ResolversTypes = {
 		| "UPDATE_ANSWERS"
 		| "UPDATE_LOCATIONS"
 		| "QUOTE"
+		| "BIND"
 		| "UNKNOWN"
 	>;
 	UpdateAnswersInput: UpdateAnswersInput;
 	UpdateLocationsInput: UpdateLocationsInput;
 	UserError: ResolverTypeWrapper<UserError>;
-	Boolean: ResolverTypeWrapper<Scalars["Boolean"]["output"]>;
 };
 
 /** Mapping between all available schema types and the resolvers parents */
@@ -325,6 +332,7 @@ export type ResolversParentTypes = {
 	CoverageLocationInput: CoverageLocationInput;
 	CreateQualificationInput: CreateQualificationInput;
 	Mutation: Record<PropertyKey, never>;
+	Boolean: Scalars["Boolean"]["output"];
 	PolicyPeriod: PolicyPeriod;
 	Float: Scalars["Float"]["output"];
 	PrimaryInsured: PrimaryInsured;
@@ -336,7 +344,6 @@ export type ResolversParentTypes = {
 	UpdateAnswersInput: UpdateAnswersInput;
 	UpdateLocationsInput: UpdateLocationsInput;
 	UserError: UserError;
-	Boolean: Scalars["Boolean"]["output"];
 };
 
 export type CoverageLocationResolvers<
@@ -375,6 +382,12 @@ export type MutationResolvers<
 		ParentType,
 		ContextType,
 		RequireFields<MutationquoteArgs, "input">
+	>;
+	reset?: Resolver<
+		ResolversTypes["Boolean"],
+		ParentType,
+		ContextType,
+		Partial<MutationresetArgs>
 	>;
 	updateAnswers?: Resolver<
 		ResolversTypes["SubmissionStatus"],
@@ -485,6 +498,7 @@ export type SubmissionStatusEnumResolvers = EnumResolverSignature<
 
 export type SubmissionTypeResolvers = EnumResolverSignature<
 	{
+		BIND?: any;
 		CREATE_QUALIFICATION?: any;
 		QUOTE?: any;
 		UNKNOWN?: any;

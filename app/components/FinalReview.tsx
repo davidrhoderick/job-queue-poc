@@ -1,15 +1,6 @@
 import { useMutation } from "@apollo/client/react";
 import type { Dispatch, SetStateAction } from "react";
-import { graphql } from "~/gql";
-
-const QUOTE = graphql(`
-  mutation Quote($input: QuoteInput!) {
-    quote(input: $input) {
-      id
-      status
-    }
-  }
-`);
+import { QUOTE } from "~/documents/Quote.mutation";
 
 export default function FinalReview({
 	setId,

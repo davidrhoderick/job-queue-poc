@@ -58,6 +58,7 @@ export type Mutation = {
 	__typename?: "Mutation";
 	createQualification: SubmissionStatus;
 	quote: SubmissionStatus;
+	reset: Scalars["Boolean"]["output"];
 	updateAnswers: SubmissionStatus;
 	updateLocations: SubmissionStatus;
 };
@@ -68,6 +69,10 @@ export type MutationCreateQualificationArgs = {
 
 export type MutationQuoteArgs = {
 	input: QuoteInput;
+};
+
+export type MutationResetArgs = {
+	transactionId?: InputMaybe<Scalars["String"]["input"]>;
 };
 
 export type MutationUpdateAnswersArgs = {
@@ -138,6 +143,7 @@ export enum SubmissionStatusEnum {
 }
 
 export enum SubmissionType {
+	Bind = "BIND",
 	CreateQualification = "CREATE_QUALIFICATION",
 	Quote = "QUOTE",
 	Unknown = "UNKNOWN",
@@ -187,31 +193,11 @@ export type QuoteMutation = {
 	};
 };
 
-export type UpdateAnswersMutationVariables = Exact<{
-	input: UpdateAnswersInput;
+export type ResetMutationVariables = Exact<{
+	transactionId?: InputMaybe<Scalars["String"]["input"]>;
 }>;
 
-export type UpdateAnswersMutation = {
-	__typename?: "Mutation";
-	updateAnswers: {
-		__typename?: "SubmissionStatus";
-		id: string;
-		status: SubmissionStatusEnum;
-	};
-};
-
-export type UpdateLocationsMutationVariables = Exact<{
-	input: UpdateLocationsInput;
-}>;
-
-export type UpdateLocationsMutation = {
-	__typename?: "Mutation";
-	updateLocations: {
-		__typename?: "SubmissionStatus";
-		id: string;
-		status: SubmissionStatusEnum;
-	};
-};
+export type ResetMutation = { __typename?: "Mutation"; reset: boolean };
 
 export type SubmissionStatusQueryVariables = Exact<{
 	id: Scalars["String"]["input"];
@@ -254,6 +240,32 @@ export type SubmissionStatusQuery = {
 			message: string;
 			path?: string | null;
 		} | null> | null;
+	};
+};
+
+export type UpdateAnswersMutationVariables = Exact<{
+	input: UpdateAnswersInput;
+}>;
+
+export type UpdateAnswersMutation = {
+	__typename?: "Mutation";
+	updateAnswers: {
+		__typename?: "SubmissionStatus";
+		id: string;
+		status: SubmissionStatusEnum;
+	};
+};
+
+export type UpdateLocationsMutationVariables = Exact<{
+	input: UpdateLocationsInput;
+}>;
+
+export type UpdateLocationsMutation = {
+	__typename?: "Mutation";
+	updateLocations: {
+		__typename?: "SubmissionStatus";
+		id: string;
+		status: SubmissionStatusEnum;
 	};
 };
 
@@ -364,27 +376,21 @@ export const QuoteDocument = {
 		},
 	],
 } as unknown as DocumentNode<QuoteMutation, QuoteMutationVariables>;
-export const UpdateAnswersDocument = {
+export const ResetDocument = {
 	kind: "Document",
 	definitions: [
 		{
 			kind: "OperationDefinition",
 			operation: "mutation",
-			name: { kind: "Name", value: "UpdateAnswers" },
+			name: { kind: "Name", value: "Reset" },
 			variableDefinitions: [
 				{
 					kind: "VariableDefinition",
 					variable: {
 						kind: "Variable",
-						name: { kind: "Name", value: "input" },
+						name: { kind: "Name", value: "transactionId" },
 					},
-					type: {
-						kind: "NonNullType",
-						type: {
-							kind: "NamedType",
-							name: { kind: "Name", value: "UpdateAnswersInput" },
-						},
-					},
+					type: { kind: "NamedType", name: { kind: "Name", value: "String" } },
 				},
 			],
 			selectionSet: {
@@ -392,88 +398,23 @@ export const UpdateAnswersDocument = {
 				selections: [
 					{
 						kind: "Field",
-						name: { kind: "Name", value: "updateAnswers" },
+						name: { kind: "Name", value: "reset" },
 						arguments: [
 							{
 								kind: "Argument",
-								name: { kind: "Name", value: "input" },
+								name: { kind: "Name", value: "transactionId" },
 								value: {
 									kind: "Variable",
-									name: { kind: "Name", value: "input" },
+									name: { kind: "Name", value: "transactionId" },
 								},
 							},
 						],
-						selectionSet: {
-							kind: "SelectionSet",
-							selections: [
-								{ kind: "Field", name: { kind: "Name", value: "id" } },
-								{ kind: "Field", name: { kind: "Name", value: "status" } },
-							],
-						},
 					},
 				],
 			},
 		},
 	],
-} as unknown as DocumentNode<
-	UpdateAnswersMutation,
-	UpdateAnswersMutationVariables
->;
-export const UpdateLocationsDocument = {
-	kind: "Document",
-	definitions: [
-		{
-			kind: "OperationDefinition",
-			operation: "mutation",
-			name: { kind: "Name", value: "UpdateLocations" },
-			variableDefinitions: [
-				{
-					kind: "VariableDefinition",
-					variable: {
-						kind: "Variable",
-						name: { kind: "Name", value: "input" },
-					},
-					type: {
-						kind: "NonNullType",
-						type: {
-							kind: "NamedType",
-							name: { kind: "Name", value: "UpdateLocationsInput" },
-						},
-					},
-				},
-			],
-			selectionSet: {
-				kind: "SelectionSet",
-				selections: [
-					{
-						kind: "Field",
-						name: { kind: "Name", value: "updateLocations" },
-						arguments: [
-							{
-								kind: "Argument",
-								name: { kind: "Name", value: "input" },
-								value: {
-									kind: "Variable",
-									name: { kind: "Name", value: "input" },
-								},
-							},
-						],
-						selectionSet: {
-							kind: "SelectionSet",
-							selections: [
-								{ kind: "Field", name: { kind: "Name", value: "id" } },
-								{ kind: "Field", name: { kind: "Name", value: "status" } },
-							],
-						},
-					},
-				],
-			},
-		},
-	],
-} as unknown as DocumentNode<
-	UpdateLocationsMutation,
-	UpdateLocationsMutationVariables
->;
+} as unknown as DocumentNode<ResetMutation, ResetMutationVariables>;
 export const SubmissionStatusDocument = {
 	kind: "Document",
 	definitions: [
@@ -628,4 +569,114 @@ export const SubmissionStatusDocument = {
 } as unknown as DocumentNode<
 	SubmissionStatusQuery,
 	SubmissionStatusQueryVariables
+>;
+export const UpdateAnswersDocument = {
+	kind: "Document",
+	definitions: [
+		{
+			kind: "OperationDefinition",
+			operation: "mutation",
+			name: { kind: "Name", value: "UpdateAnswers" },
+			variableDefinitions: [
+				{
+					kind: "VariableDefinition",
+					variable: {
+						kind: "Variable",
+						name: { kind: "Name", value: "input" },
+					},
+					type: {
+						kind: "NonNullType",
+						type: {
+							kind: "NamedType",
+							name: { kind: "Name", value: "UpdateAnswersInput" },
+						},
+					},
+				},
+			],
+			selectionSet: {
+				kind: "SelectionSet",
+				selections: [
+					{
+						kind: "Field",
+						name: { kind: "Name", value: "updateAnswers" },
+						arguments: [
+							{
+								kind: "Argument",
+								name: { kind: "Name", value: "input" },
+								value: {
+									kind: "Variable",
+									name: { kind: "Name", value: "input" },
+								},
+							},
+						],
+						selectionSet: {
+							kind: "SelectionSet",
+							selections: [
+								{ kind: "Field", name: { kind: "Name", value: "id" } },
+								{ kind: "Field", name: { kind: "Name", value: "status" } },
+							],
+						},
+					},
+				],
+			},
+		},
+	],
+} as unknown as DocumentNode<
+	UpdateAnswersMutation,
+	UpdateAnswersMutationVariables
+>;
+export const UpdateLocationsDocument = {
+	kind: "Document",
+	definitions: [
+		{
+			kind: "OperationDefinition",
+			operation: "mutation",
+			name: { kind: "Name", value: "UpdateLocations" },
+			variableDefinitions: [
+				{
+					kind: "VariableDefinition",
+					variable: {
+						kind: "Variable",
+						name: { kind: "Name", value: "input" },
+					},
+					type: {
+						kind: "NonNullType",
+						type: {
+							kind: "NamedType",
+							name: { kind: "Name", value: "UpdateLocationsInput" },
+						},
+					},
+				},
+			],
+			selectionSet: {
+				kind: "SelectionSet",
+				selections: [
+					{
+						kind: "Field",
+						name: { kind: "Name", value: "updateLocations" },
+						arguments: [
+							{
+								kind: "Argument",
+								name: { kind: "Name", value: "input" },
+								value: {
+									kind: "Variable",
+									name: { kind: "Name", value: "input" },
+								},
+							},
+						],
+						selectionSet: {
+							kind: "SelectionSet",
+							selections: [
+								{ kind: "Field", name: { kind: "Name", value: "id" } },
+								{ kind: "Field", name: { kind: "Name", value: "status" } },
+							],
+						},
+					},
+				],
+			},
+		},
+	],
+} as unknown as DocumentNode<
+	UpdateLocationsMutation,
+	UpdateLocationsMutationVariables
 >;
