@@ -228,6 +228,7 @@ export type SubmissionStatusQuery = {
 			__typename?: "PolicyPeriod";
 			transactionId: string;
 			agencyId: string;
+			premium?: number | null;
 			primaryInsured: {
 				__typename?: "PrimaryInsured";
 				firstName: string;
@@ -595,6 +596,10 @@ export const SubmissionStatusDocument = {
 											{
 												kind: "Field",
 												name: { kind: "Name", value: "agencyId" },
+											},
+											{
+												kind: "Field",
+												name: { kind: "Name", value: "premium" },
 											},
 										],
 									},

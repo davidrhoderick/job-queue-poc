@@ -30,7 +30,8 @@ const SUBMISSION_STATUS = graphql(`
 					city
 					zipCode
 				}
-					agencyId
+				agencyId
+				premium
 			}
 			errors {
 				message
