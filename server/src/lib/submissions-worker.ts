@@ -45,7 +45,7 @@ const calculatePremium = (pp: PolicyPeriod): number => {
 }
 
 export const submissionsWorker = new Worker(
-	"submissions",
+	"{submissions}",
 	async (job: Job) => {
 		const { transactionId = `tx-${job.id}` } = job.data as {
 			transactionId?: string;

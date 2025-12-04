@@ -15,7 +15,11 @@ export const redis = new Redis("redis://localhost:6379", {
 	maxRetriesPerRequest: null,
 });
 
-export const submissionsQueue = new Queue("submissions", {
+/**
+ * @todo should have separate queues for each type of job for proper
+ * Dragonfly optimization
+ */
+export const submissionsQueue = new Queue("{submissions}", {
 	connection: redis,
 });
 
