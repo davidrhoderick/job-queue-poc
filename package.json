@@ -18,7 +18,8 @@
 		"codegen:server": "npm run codegen -w server",
 		"codegen:client": "graphql-codegen --watch",
 		"codegen": "concurrently -c 'blue,green' -n 'client,server' npm:codegen:client npm:codegen:server",
-		"format": "biome format --fix"
+		"format": "biome format --fix",
+		"repomix": "repomix --style markdown"
 	},
 	"dependencies": {
 		"@apollo/client": "^4.0.7",
@@ -44,6 +45,7 @@
 		"@types/react": "^19.1.13",
 		"@types/react-dom": "^19.1.9",
 		"concurrently": "^9.2.1",
+		"repomix": "^1.9.2",
 		"tailwindcss": "^4.1.13",
 		"typescript": "^5.9.3",
 		"vite": "^7.1.7",
